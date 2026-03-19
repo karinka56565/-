@@ -1,0 +1,181 @@
+<section class="hero hero-accent">
+  <div class="hero-content">
+    <h1 class="hero-title">«Мои финансы» — личный кабинет для денег</h1>
+    <p class="hero-subtitle">
+      Фиксируйте доходы и расходы, контролируйте лимит трат и планируйте цели накоплений в одном,
+      аккуратном кабинете без лишних деталей.
+    </p>
+    <ul class="hero-list">
+      <li>учёт операций по категориям и валютам</li>
+      <li>ежемесячная статистика и наглядные диаграммы</li>
+      <li>финансовые цели с прогресс‑баром</li>
+      <li>интеграции с банковскими сервисами</li>
+    </ul>
+    <div class="hero-actions">
+      <% if (!currentUser) { %>
+      <a href="/register" class="btn btn-large">Создать аккаунт</a>
+      <a href="/login" class="btn btn-ghost btn-large">Я уже пользуюсь сервисом</a>
+      <% } else { %>
+      <a href="/dashboard" class="btn btn-large">Перейти в дашборд</a>
+      <% } %>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-illustration">
+      
+    </div>
+    <div class="hero-stats-strip">
+      <div class="hero-stat">
+        <span class="hero-stat-label">Доходы / Расходы</span>
+        <span class="hero-stat-value">в одном экране</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-label">Цели накоплений</span>
+        <span class="hero-stat-value">с прогрессом</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-label">Лимит трат</span>
+        <span class="hero-stat-value">напоминание о границах</span>
+      </div>
+    </div>
+  </div>
+</section>
+<h2 class="ability">Что умеет сервис</h2>
+<section class="features features-split">
+  <div class="features-image">
+    <img src="/uru.png" alt="Интерфейс учёта личных финансов" />
+  </div>
+  <div class="features-content">
+    <div class="features-lines">
+      <div class="feature-line">
+        <div class="feature-line-num">01</div>
+        <div class="feature-line-body">
+          <h3>Учёт операций</h3>
+          <p>Доходы и расходы по категориям и валютам, с быстрым добавлением и фильтрами по датам.</p>
+        </div>
+      </div>
+      <div class="feature-line">
+        <div class="feature-line-num">02</div>
+        <div class="feature-line-body">
+          <h3>Авторизация и защита</h3>
+          <p>Персональный кабинет с авторизацией по паролю и хранением паролей в виде хеша.</p>
+        </div>
+      </div>
+      <div class="feature-line">
+        <div class="feature-line-num">03</div>
+        <div class="feature-line-body">
+          <h3>Аналитика и цели</h3>
+          <p>Сводка по доходам и расходам за период, лимит трат и цели с прогресс‑баром.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tariffs">
+  <div class="tariffs-header">
+    <h2>Тарифы сервиса</h2>
+    <p class="muted">
+      Гибкая сетка тарифов под любые задачи: от базового учёта до полного контроля финансов.
+    </p>
+  </div>
+
+  <div class="tariffs-grid">
+    <div class="tariff-card tariff-current">
+      <span class="tariff-badge tariff-badge-current">Текущий тариф</span>
+      <h3 class="tariff-name">Бесплатный</h3>
+      <p class="tariff-price">0 ₽</p>
+      <p class="tariff-desc">Для начала учёта личных финансов</p>
+      <ul class="tariff-features">
+        <li class="included">Учёт доходов и расходов</li>
+        <li class="included">До 50 операций в месяц</li>
+        <li class="included">Базовая статистика по категориям</li>
+        <li class="included">1 цель накопления</li>
+        <li class="excluded">Лимит трат</li>
+        <li class="excluded">Импорт из банков</li>
+      </ul>
+      <span class="tariff-btn tariff-btn-current">Ваш тариф</span>
+    </div>
+
+    <div class="tariff-card tariff-hit">
+      <span class="tariff-badge">Хит</span>
+      <h3 class="tariff-name">Про</h3>
+      <p class="tariff-price">299 ₽/мес</p>
+      <p class="tariff-desc">Больше возможностей для контроля бюджета</p>
+      <ul class="tariff-features">
+        <li class="included">Всё из Бесплатного</li>
+        <li class="included">До 500 операций в месяц</li>
+        <li class="included">Расширенная статистика</li>
+        <li class="included">До 5 целей накопления</li>
+        <li class="included">Лимит трат с напоминаниями</li>
+        <li class="excluded">Импорт из всех банков</li>
+      </ul>
+      <a href="/register" class="btn btn-full tariff-btn">Выбрать</a>
+    </div>
+
+    <div class="tariff-card tariff-vip">
+      <span class="tariff-badge tariff-badge-vip">VIP</span>
+      <h3 class="tariff-name">VIP</h3>
+      <p class="tariff-price">599 ₽/мес</p>
+      <p class="tariff-desc">Максимум возможностей</p>
+      <ul class="tariff-features">
+        <li class="included">Всё из Про</li>
+        <li class="included">Неограниченное число операций</li>
+        <li class="included">Импорт из всех банков</li>
+        <li class="included">Экспорт отчётов в Excel</li>
+        <li class="included">Приоритетная поддержка</li>
+        <li class="included">Без рекламы</li>
+      </ul>
+      <a href="/register" class="btn btn-full tariff-btn tariff-btn-vip">Выбрать</a>
+    </div>
+  </div>
+
+  <div class="steps">
+    <div class="step">
+      <span class="step-number"></span>
+      <div class="step-text">
+        <h3>Создайте аккаунт</h3>
+        <p>Зарегистрируйтесь за минуту и войдите в личный кабинет.</p>
+      </div>
+    </div>
+    <div class="step">
+      <span class="step-number"></span>
+      <div class="step-text">
+        <h3>Добавьте первые операции</h3>
+        <p>Отметьте доходы и основные расходы за последние дни.</p>
+      </div>
+    </div>
+    <div class="step">
+      <span class="step-number"></span>
+      <div class="step-text">
+        <h3>Отслеживайте баланс</h3>
+        <p>Смотрите, как меняется ваш финансовый результат и где можно сократить траты.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="reviews">
+  <div class="reviews-header">
+    <h2>Отзывы пользователей</h2>
+    <p class="muted">
+      Короткие комментарии людей, которые уже используют сервис для учёта личных финансов.
+    </p>
+  </div>
+
+  <% if (!reviews || !reviews.length) { %>
+  <p class="muted">Пока нет отзывов. Оставьте первый комментарий в своём личном кабинете на дашборде.</p>
+  <% } else { %>
+  <div class="reviews-grid">
+    <% reviews.forEach(function(review) { %>
+    <article class="review-card">
+      <p class="review-text">"<%= review.text %>"</p>
+      <div class="review-meta">
+        <span class="review-author"><%= review.name %></span>
+      </div>
+    </article>
+    <% }) %>
+  </div>
+  <% } %>
+</section>
+

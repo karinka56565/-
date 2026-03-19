@@ -1,0 +1,379 @@
+<section class="dashboard">
+  <header class="dashboard-header">
+    <div class="dashboard-intro">
+      <h1 class="dashboard-title">Дашборд личных финансов</h1>
+      <p class="dashboard-greeting muted">Здравствуйте, <%= currentUser.name %>!</p>
+    </div>
+    <div class="dashboard-summary-wrap">
+      <div class="summary">
+        <div class="summary-item">
+          <span class="summary-label">Доходы</span>
+          <span class="summary-value summary-income">
+            <%= (summary && summary.total_income ? summary.total_income : 0).toFixed(2) %> ₽
+          </span>
+        </div>
+        <div class="summary-item">
+          <span class="summary-label">Расходы</span>
+          <span class="summary-value summary-expense">
+            <%= Math.abs(summary && summary.total_expenses ? summary.total_expenses : 0).toFixed(2) %> ₽
+          </span>
+        </div>
+        <div class="summary-item">
+          <span class="summary-label">Баланс</span>
+          <span class="summary-value">
+            <%= ((summary && summary.total_income ? summary.total_income : 0) + (summary && summary.total_expenses ? summary.total_expenses : 0)).toFixed(2) %> ₽
+          </span>
+        </div>
+        <% if (typeof limit !== 'undefined' && limit !== null) { %>
+        <div class="summary-item">
+          <span class="summary-label">Лимит трат</span>
+          <span class="summary-value">
+            <%= Number(limit).toFixed(2) %> ₽
+          </span>
+        </div>
+        <% } %>
+      </div>
+    </div>
+    <div class="dashboard-import">
+      <span class="dashboard-import-label">Финансовые сервисы</span>
+      <div class="dashboard-services">
+        <% if (services && services.length) { %>
+          <% services.forEach(function(svc) { %>
+            <% if (svc.connected) { %>
+              <button type="button" class="service-pill service-pill--connected js-disconnect-service" title="Нажмите, чтобы отключить" data-provider="<%= svc.id %>">
+                <span class="service-pill-name"><%= svc.name %></span>
+                <span class="service-pill-status">Подключено</span>
+                <span class="service-pill-disconnect">Отключить</span>
+              </button>
+            <% } else { %>
+              <form action="/integrations/connect" method="post" class="inline-form">
+                <input type="hidden" name="provider" value="<%= svc.id %>" />
+                <button type="submit" class="service-pill">
+                  <span class="service-pill-name"><%= svc.name %></span>
+                  <span class="service-pill-action">Подключить</span>
+                </button>
+              </form>
+            <% } %>
+          <% }) %>
+        <% } %>
+      </div>
+    </div>
+  </header>
+
+  <div class="currency-rates-bar">
+    <span class="rates-label">Курсы (примерно):</span>
+    <span>1 USD ≈ 100 ₽</span>
+    <span>1 EUR ≈ 110 ₽</span>
+    <span>1 CNY ≈ 14 ₽</span>
+  </div>
+
+  <nav class="dashboard-tabs" role="tablist" aria-label="Разделы">
+    <button type="button" class="dashboard-tab <%= activeTab === 'operations' ? 'is-active' : '' %>" data-tab="operations" role="tab" aria-selected="<%= activeTab === 'operations' ? 'true' : 'false' %>">Операции</button>
+    <button type="button" class="dashboard-tab <%= activeTab === 'stats' ? 'is-active' : '' %>" data-tab="stats" role="tab" aria-selected="<%= activeTab === 'stats' ? 'true' : 'false' %>">Статистика</button>
+    <button type="button" class="dashboard-tab <%= activeTab === 'planning' ? 'is-active' : '' %>" data-tab="planning" role="tab" aria-selected="<%= activeTab === 'planning' ? 'true' : 'false' %>">Планирование</button>
+    <button type="button" class="dashboard-tab <%= activeTab === 'feedback' ? 'is-active' : '' %>" data-tab="feedback" role="tab" aria-selected="<%= activeTab === 'feedback' ? 'true' : 'false' %>">Отзыв</button>
+  </nav>
+
+  <div class="dashboard-panel <%= activeTab === 'operations' ? 'is-active' : '' %>" id="panel-operations" role="tabpanel">
+  <div class="dashboard-grid">
+    <section class="card form-card">
+      <h2>Новая операция</h2>
+
+      <% if (typeof formErrors !== 'undefined' && formErrors.length) { %>
+      <ul class="alert alert-error">
+        <% formErrors.forEach(function(err) { %>
+        <li><%= err %></li>
+        <% }) %>
+      </ul>
+      <% } %>
+
+      <form action="/transactions" method="post" id="transaction-form" novalidate>
+        <div class="form-group">
+          <label for="type">Тип операции</label>
+          <div class="radio-group">
+            <label>
+              <input type="radio" name="type" value="income" checked />
+              Доход
+            </label>
+            <label>
+              <input type="radio" name="type" value="expense" />
+              Расход
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="category">Категория</label>
+          <select name="category" id="category" required>
+            <option value="">Выберите категорию</option>
+            <option value="Зарплата" title="Salary">Зарплата</option>
+            <option value="Питание" title="Food">Питание</option>
+            <option value="Транспорт" title="Transport">Транспорт</option>
+            <option value="Жильё" title="Housing">Жильё</option>
+            <option value="Подписки" title="Subscriptions">Подписки</option>
+            <option value="Развлечения" title="Entertainment">Развлечения</option>
+            <option value="Другое" title="Other">Другое</option>
+            <option value="Девушка" title="Personal">Девушка</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="currency">Валюта</label>
+          <select name="currency" id="currency">
+            <option value="RUB">₽ Рубли</option>
+            <option value="USD">$ Доллары</option>
+            <option value="EUR">€ Евро</option>
+            <option value="CNY">¥ Юани</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="amount">Сумма</label>
+          <input type="number" step="0.01" min="0" max="999999" id="amount" name="amount" required placeholder="Макс. 6 цифр" title="Максимум 999 999" />
+          <span class="input-hint">Максимум 6 цифр (до 999 999). Сохраняется в рублях по курсу.</span>
+        </div>
+
+        <div class="form-group">
+          <label for="date">Дата</label>
+          <input type="date" id="date" name="date" required />
+        </div>
+
+        <div class="form-group">
+          <label for="description">Комментарий (необязательно)</label>
+          <textarea id="description" name="description" rows="2" class="auto-expand" placeholder="Например: обед в кафе"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-full">Сохранить операцию</button>
+      </form>
+      <form action="/limit" method="post" class="limit-form">
+        <div class="form-group">
+          <label for="limitAmount">Лимит трат, ₽</label>
+          <input
+            type="number"
+            step="0.01"
+            min="0"
+            id="limitAmount"
+            name="limitAmount"
+            value="<%= typeof limit !== 'undefined' && limit !== null ? Number(limit).toFixed(2) : '' %>"
+          />
+        </div>
+        <div class="limit-actions">
+          <button type="submit" class="btn btn-small">Сохранить лимит</button>
+          <% if (typeof limit !== 'undefined' && limit !== null) { %>
+          <form action="/limit/delete" method="post" class="inline-form js-delete-limit">
+            <button type="submit" class="btn btn-ghost btn-small">Удалить лимит</button>
+          </form>
+          <% } %>
+        </div>
+      </form>
+    </section>
+
+    <section class="card table-card">
+      <h2>История операций</h2>
+      <form action="/dashboard" method="get" class="filters">
+        <div class="filter-group">
+          <label for="filter-type">Тип</label>
+          <select name="type" id="filter-type">
+            <option value="all" <%= !filter || filter.type === 'all' ? 'selected' : '' %>>Все операции</option>
+            <option value="income" <%= filter && filter.type === 'income' ? 'selected' : '' %>>Только доходы</option>
+            <option value="expense" <%= filter && filter.type === 'expense' ? 'selected' : '' %>>Только расходы</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="filter-sort">Сортировка</label>
+          <select name="sort" id="filter-sort">
+            <option value="date_desc" <%= !filter || filter.sort === 'date_desc' ? 'selected' : '' %>>По дате (новые сверху)</option>
+            <option value="date_asc" <%= filter && filter.sort === 'date_asc' ? 'selected' : '' %>>По дате (старые сверху)</option>
+            <option value="amount_desc" <%= filter && filter.sort === 'amount_desc' ? 'selected' : '' %>>По сумме (по убыванию)</option>
+            <option value="amount_asc" <%= filter && filter.sort === 'amount_asc' ? 'selected' : '' %>>По сумме (по возрастанию)</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="filter-from">С</label>
+          <input
+            type="date"
+            id="filter-from"
+            name="from"
+            value="<%= filter && filter.from ? filter.from : '' %>"
+          />
+        </div>
+        <div class="filter-group">
+          <label for="filter-to">По</label>
+          <input
+            type="date"
+            id="filter-to"
+            name="to"
+            value="<%= filter && filter.to ? filter.to : '' %>"
+          />
+        </div>
+        <a href="/dashboard" class="btn btn-ghost btn-small">Сбросить</a>
+      </form>
+      <% if (expenses && expenses.length) { %>
+      <form action="/transactions/delete-all" method="post" class="inline-form js-delete-all" style="margin-top: 0.5rem;">
+        <button type="submit" class="btn btn-ghost btn-small">Удалить всю историю</button>
+      </form>
+      <% } %>
+      <% if (!expenses || !expenses.length) { %>
+      <p class="muted">У вас пока нет операций. Добавьте первую запись.</p>
+      <% } else { %>
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Дата</th>
+              <th>Категория</th>
+              <th>Описание</th>
+              <th>Сумма</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <% expenses.forEach(function(tx) { %>
+            <tr>
+              <td><%= tx.date %></td>
+              <td><%= tx.category %></td>
+              <td><%= tx.description || '-' %></td>
+              <td class="<%= tx.amount < 0 ? 'text-expense' : 'text-income' %>">
+                <%= tx.amount.toFixed(2) %> ₽
+              </td>
+              <td class="table-actions">
+                <form action="/transactions/<%= tx.id %>/delete" method="post" class="inline-form js-delete-transaction">
+                  <button type="submit" class="btn btn-ghost btn-small">Удалить</button>
+                </form>
+              </td>
+            </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+      <% } %>
+    </section>
+  </div>
+  </div>
+
+  <div class="dashboard-panel <%= activeTab === 'stats' ? 'is-active' : '' %>" id="panel-stats" role="tabpanel">
+  <section class="card stats-card">
+    <h2>Статистика по категориям</h2>
+    <form action="/dashboard" method="get" class="stats-filters">
+      <input type="hidden" name="tab" value="stats" />
+      <input type="hidden" name="type" value="<%= filter && filter.type || 'all' %>" />
+      <input type="hidden" name="sort" value="<%= filter && filter.sort || 'date_desc' %>" />
+      <input type="hidden" name="from" value="<%= filter && filter.from || '' %>" />
+      <input type="hidden" name="to" value="<%= filter && filter.to || '' %>" />
+      <div class="stats-period">
+        <label>Период:</label>
+        <select name="period" class="stats-period-select">
+          <option value="week" <%= period === 'week' ? 'selected' : '' %>>Неделя</option>
+          <option value="month" <%= period === 'month' ? 'selected' : '' %>>Месяц</option>
+          <option value="year" <%= period === 'year' ? 'selected' : '' %>>Год</option>
+        </select>
+      </div>
+      <div class="stats-period">
+        <label>Показать:</label>
+        <select name="statsType" class="stats-period-select">
+          <option value="expense" <%= statsType === 'expense' ? 'selected' : '' %>>Расходы</option>
+          <option value="income" <%= statsType === 'income' ? 'selected' : '' %>>Доходы</option>
+        </select>
+      </div>
+    </form>
+    <div class="stats-summary-period">
+      <span class="stats-period-income">Доходы за период: <%= (periodSummary && periodSummary.total_income ? periodSummary.total_income : 0).toFixed(2) %> ₽</span>
+      <span class="stats-period-expense">Расходы за период: <%= Math.abs(periodSummary && periodSummary.total_expenses ? periodSummary.total_expenses : 0).toFixed(2) %> ₽</span>
+    </div>
+    <% if (!categoryStats || !categoryStats.length) { %>
+    <p class="muted">Недостаточно данных за выбранный период. Добавьте операции.</p>
+    <% } else { %>
+    <div class="stats-bars" data-max="<%= categoryStats[0] && categoryStats[0].total ? categoryStats[0].total : 1 %>">
+      <% categoryStats.forEach(function(row) { %>
+      <div class="stats-row">
+        <span class="stats-label"><%= row.category %></span>
+        <div class="stats-bar-wrapper">
+          <div class="stats-bar" data-value="<%= row.total %>"></div>
+        </div>
+        <span class="stats-value"><%= row.total.toFixed(2) %> ₽</span>
+      </div>
+      <% }) %>
+    </div>
+    <% } %>
+  </section>
+  </div>
+
+  <div class="dashboard-panel <%= activeTab === 'planning' ? 'is-active' : '' %>" id="panel-planning" role="tabpanel">
+  <section class="card planning-card">
+    <h2>Планирование</h2>
+    <p class="muted">Цели накопления: укажите цель и целевую сумму, вносите средства и следите за прогрессом.</p>
+    <form action="/goals" method="post" class="goal-form">
+      <div class="form-group form-inline">
+        <input type="text" name="name" placeholder="Название цели (например: Путешествия)" required />
+        <input type="number" step="0.01" min="0" max="999999" name="targetAmount" placeholder="Целевая сумма, ₽" required />
+        <button type="submit" class="btn btn-small">Добавить цель</button>
+      </div>
+    </form>
+    <% if (goals && goals.length) { %>
+    <div class="goals-list">
+      <% goals.forEach(function(g) { %>
+      <% const pct = g.target_amount > 0 ? Math.min(100, (g.current_amount / g.target_amount) * 100) : 0; %>
+      <div class="goal-item">
+        <div class="goal-header">
+          <span class="goal-name"><%= g.name %></span>
+          <span class="goal-amounts"><%= Number(g.current_amount).toFixed(2) %> ₽ из <%= Number(g.target_amount).toFixed(2) %> ₽</span>
+          <form action="/goals/<%= g.id %>/deposit" method="post" class="inline-form goal-deposit">
+            <input type="number" step="0.01" min="0" name="amount" placeholder="Сумма" required />
+            <button type="submit" class="btn btn-small">Внести</button>
+          </form>
+          <form action="/goals/<%= g.id %>/delete" method="post" class="inline-form goal-delete">
+            <button type="submit" class="btn btn-ghost btn-small">Удалить</button>
+          </form>
+        </div>
+        <div class="goal-progress-wrap" data-pct="<%= pct.toFixed(1) %>">
+          <div class="goal-progress-bar"></div>
+          <span class="goal-pct"><%= pct.toFixed(0) %>%</span>
+        </div>
+      </div>
+      <% }) %>
+    </div>
+    <% } else { %>
+    <p class="muted">Пока нет целей. Добавьте первую.</p>
+    <% } %>
+  </section>
+  </div>
+
+  <div class="dashboard-panel <%= activeTab === 'feedback' ? 'is-active' : '' %>" id="panel-feedback" role="tabpanel">
+  <section class="card feedback-card">
+    <h2>Отзыв о сервисе</h2>
+    <p class="muted">
+      Поделитесь коротким комментарием о том, как вам сервис. Отзывы отображаются на главной странице.
+    </p>
+    <form action="/feedback" method="post" id="feedback-form" novalidate>
+      <div class="form-group">
+        <label for="feedback-text">Комментарий</label>
+        <textarea
+          id="feedback-text"
+          name="text"
+          rows="2"
+          class="auto-expand"
+          maxlength="500"
+          placeholder="Например: стало проще отслеживать траты по категориям"
+        ></textarea>
+      </div>
+      <button type="submit" class="btn btn-full btn-spaced">Отправить отзыв</button>
+    </form>
+    <% if (feedbacks && feedbacks.length) { %>
+    <div class="feedback-list">
+      <p class="feedback-list-title">Ваши отзывы:</p>
+      <% feedbacks.forEach(function(fb) { %>
+      <div class="feedback-item">
+        <p class="feedback-item-text">"<%= fb.text %>"</p>
+        <div class="feedback-item-meta">
+          <span class="feedback-item-date"><%= new Date(fb.created_at).toLocaleDateString('ru-RU') %></span>
+          <form action="/feedback/<%= fb.id %>/delete" method="post" class="inline-form feedback-delete-form js-delete-feedback">
+            <button type="submit" class="btn btn-ghost btn-small">Удалить</button>
+          </form>
+        </div>
+      </div>
+      <% }) %>
+    </div>
+    <% } %>
+  </section>
+  </div>
+</section>
+

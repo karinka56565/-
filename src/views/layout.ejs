@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <title><%= title %> | Финансовый помощник</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="container header-inner">
+        <a href="/" class="logo" aria-label="Мои финансы">
+          <img src="/logo.png" alt="Мои финансы" class="logo-img" />
+        </a>
+        <div class="header-ticker" aria-hidden="true">
+          <div class="header-ticker-track">
+            <span class="ticker-item">Наш партнёр Сбербанк</span>
+            <span class="ticker-sep">•</span>
+            <span class="ticker-item">Акции на бирже</span>
+            <span class="ticker-sep">•</span>
+            <span class="ticker-item">Актуальные курсы валют</span>
+            <span class="ticker-sep">•</span>
+            <span class="ticker-item">Кэшбэк от партнёров</span>
+            <span class="ticker-sep">•</span>
+            <span class="ticker-item">Инвестируйте с умом</span>
+            <span class="ticker-sep">•</span>
+            <span class="ticker-item">Выгодные вклады</span>
+            <span class="ticker-sep">•</span>
+            <span class="ticker-item">Наш партнёр Сбербанк</span>
+            <span class="ticker-sep">•</span>
+            <span class="ticker-item">Акции на бирже</span>
+            <span class="ticker-sep">•</span>
+            <span class="ticker-item">Актуальные курсы валют</span>
+          </div>
+        </div>
+        <nav class="nav">
+          
+          <% if (currentUser) { %>
+          <a href="/dashboard" class="nav-link">Дашборд</a>
+          <form action="/logout" method="post" class="nav-inline-form">
+            <button type="submit" class="btn btn-ghost">Выйти</button>
+          </form>
+          <% } else { %>
+          <a href="/login" class="nav-link">Вход</a>
+          <a href="/register" class="btn btn-small">Регистрация</a>
+          <% } %>
+        </nav>
+      </div>
+    </header>
+
+    <main class="main">
+      <div class="container">
+        <%- body %>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-grid">
+        <div class="footer-block">
+          <h3 class="footer-title">Контакты</h3>
+          <p class="footer-address">г. Благовещенск, ул. Горького, д. 174</p>
+          <p class="footer-phone"><a href="tel:88005553535">8 (999) 166-84-37</a></p>
+          <p class="footer-email"><a href="mailto:support@moifinansy.ru">support@mail.ru</a></p>
+        </div>
+        <div class="footer-block">
+          <h3 class="footer-title">Часто задаваемые вопросы</h3>
+          <div class="footer-faq">
+            <p><strong>Нужно ли что-то устанавливать?</strong><br>Нет, сервис работает в браузере — достаточно доступа в интернет.</p>
+            <p><strong>Безопасно ли хранить данные?</strong><br>Да, пароли хранятся в виде хеша, доступ защищён авторизацией.</p>
+            <p><strong>Сервис платный?</strong><br>Сейчас работает в учебном режиме, списаний с карты нет.</p>
+          </div>
+        </div>
+        <div class="footer-block footer-bottom">
+          <a href="/agreement" class="footer-link">Пользовательское соглашение</a>
+          <span>© 2026 «Веб-сервис для учёта личных финансов»</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
+

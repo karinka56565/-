@@ -1,0 +1,25 @@
+{
+  "name": "personal-finance-tracker",
+  "version": "1.0.0",
+  "description": "Веб-сервис для ведения личных финансов и учета расходов (учебный проект).",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "finance",
+    "expenses",
+    "personal-budget",
+    "education"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "express-session": "^1.17.3",
+    "express-ejs-layouts": "^2.5.1",
+    "sql.js": "^1.11.0"
+  }
+}

@@ -1,0 +1,62 @@
+<section class="auth-page">
+  <div class="auth-card">
+    <h1>Регистрация</h1>
+    <p class="muted">Создайте учётную запись, чтобы безопасно хранить свои финансовые данные.</p>
+
+    <% if (errors && errors.length) { %>
+    <ul class="alert alert-error">
+      <% errors.forEach(function(err) { %>
+      <li><%= err %></li>
+      <% }) %>
+    </ul>
+    <% } %>
+
+    <form action="/register" method="post" id="register-form" novalidate>
+      <div class="form-group">
+        <label for="name">Имя</label>
+        <input
+          type="text"
+          id="name"
+          name="name"
+          required
+          value="<%= formData.name || '' %>"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="email">E-mail</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          required
+          value="<%= formData.email || '' %>"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Пароль</label>
+        <input type="password" id="password" name="password" minlength="6" required />
+      </div>
+
+      <div class="form-group">
+        <label for="passwordConfirm">Подтверждение пароля</label>
+        <input
+          type="password"
+          id="passwordConfirm"
+          name="passwordConfirm"
+          minlength="6"
+          required
+        />
+      </div>
+
+      <button type="submit" class="btn btn-full">Зарегистрироваться</button>
+    </form>
+
+    <p class="auth-switch">
+      Уже есть аккаунт?
+      <a href="/login">Войти</a>
+    </p>
+  </div>
+</section>
+
